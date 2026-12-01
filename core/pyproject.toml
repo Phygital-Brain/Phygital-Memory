@@ -9,7 +9,7 @@ dependencies = [
     "cryptography>=50.0.2",
     "keyring>=25.7.0 ; sys_platform != 'darwin'",
     "mcp>=2.3,<3",
-    "pypdf>=6.21.2",
+    "pypdf>=6.21.4",
     "wsgidav>=4.3.5",
 ]
 
