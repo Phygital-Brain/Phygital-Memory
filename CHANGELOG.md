@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9 (2026-12-22)
 
 - Search understands time words in a question, like "last week", "last 10 days" or "in September": notes from that time come higher. It never hides other notes. English only.
 
