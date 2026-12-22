@@ -7,6 +7,10 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Build this release again, like v0.1.9 (blank: a test build of the branch)"
+        default: ""
 
 permissions:
   contents: read
@@ -22,6 +26,7 @@ jobs:
       contents: read
       packages: write
     strategy:
+      fail-fast: false   # one failed upload does not stop the other
       matrix:
         include:
           - { arch: amd64, runner: ubuntu-24.04 }
@@ -29,18 +34,24 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
       - name: Build and push
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
-          REF: ${{ github.ref_name }}
+          REF: ${{ inputs.tag || github.ref_name }}
           ARCH: ${{ matrix.arch }}
         run: |
           VERSION="${REF#v}"
           echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           docker build -f server/Dockerfile --build-arg VERSION="$VERSION" -t "$IMAGE:$VERSION-$ARCH" .
-          docker push "$IMAGE:$VERSION-$ARCH"
+          # The registry sometimes stops an upload ("unknown blob"). The parts already there are kept, so try again.
+          for TRY in 1 2 3 4 5 6; do
+            docker push "$IMAGE:$VERSION-$ARCH" && exit 0
+            echo "Upload $TRY stopped, trying again"; sleep $((TRY * 10))
+          done
+          exit 1
 
   manifest:
     needs: build
@@ -55,7 +66,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
-          REF: ${{ github.ref_name }}
+          REF: ${{ inputs.tag || github.ref_name }}
         run: |
           VERSION="${REF#v}"
           echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
