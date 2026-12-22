@@ -121,7 +121,9 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Windows ]; then os=windows; choco install winfsp -y --no-progress; else os=linux; sudo apt-get update && sudo apt-get install -y fuse3; fi
           curl -sSfLo "$RUNNER_TEMP/rc.zip" "https://downloads.rclone.org/v$RCLONE/rclone-v$RCLONE-$os-amd64.zip"
-          unzip -q "$RUNNER_TEMP/rc.zip" -d "$RUNNER_TEMP/rc"
+          mkdir -p "$RUNNER_TEMP/rc"
+          if [ "$RUNNER_OS" = Windows ]; then "$(cygpath "$SYSTEMROOT")/System32/tar.exe" -xf "$RUNNER_TEMP/rc.zip" -C "$RUNNER_TEMP/rc"   # Windows' own tar opens zip files; its runner has no unzip
+          else unzip -q "$RUNNER_TEMP/rc.zip" -d "$RUNNER_TEMP/rc"; fi
           d="$(cd "$RUNNER_TEMP"/rc/rclone-* && pwd)"; [ "$RUNNER_OS" = Windows ] && d="$(cygpath -w "$d")"   # a Windows path for Windows programs
           echo "$d" >> "$GITHUB_PATH"
       - run: uv sync --frozen
