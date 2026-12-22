@@ -121,7 +121,7 @@ A change that weakens one needs a very good reason and a test.
 
 ## Deploying for a user
 
-Phygital Memory is a desktop app, not a server, so there is nothing to deploy. When a person asks you to set it up for them, follow this.
+The desktop app has nothing to deploy. The server version (`server/`, `render.yaml`) is set up from [docs/server.md](docs/server.md). When a person asks you to set up the desktop app for them, follow this.
 
 **Before you start**
 
