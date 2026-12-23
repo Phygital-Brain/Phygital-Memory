@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -549,8 +549,8 @@ requires-dist = [
     { name = "cryptography", specifier = ">=50.0.2" },
     { name = "keyring", marker = "sys_platform != 'darwin'", specifier = ">=25.7.0" },
     { name = "mcp", specifier = ">=2.3,<3" },
-    { name = "pypdf", specifier = ">=6.21.2" },
-    { name = "wsgidav", specifier = ">=4.3.5" },
+    { name = "pypdf", specifier = ">=7.2.0" },
+    { name = "wsgidav", specifier = ">=4.4.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -708,11 +708,11 @@ crypto = [
 
 [[package]]
 name = "pypdf"
-version = "6.21.2"
+version = "7.2.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/06/28/081f1cbcca7042441dafc8de00f48ba60853f89e5bff92c5f26477346d81/pypdf-6.21.2.tar.gz", hash = "sha256:0a3e1c5c886a1be03646c16a04827cc166c2a0575c971b26a4bf89686551c2d4", size = 7144571, upload-time = "2026-10-21T16:44:55.272Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/7b/5dff016bef001c3556c5fdd7645ec80251b78bb496b049d2ab9ec497b087/pypdf-7.2.0.tar.gz", hash = "sha256:b2c637b6f0be3def1f762fd8be20118736bafdffc75badab80db003d7a9ed110", size = 7253070, upload-time = "2026-11-26T15:38:53.825Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/4d/c9d2d67f204eff463237a1a8f5e25a6923b7b1043982b91fcaf104c8ef60/pypdf-6.21.2-py3-none-any.whl", hash = "sha256:1d44d1a3a200f25062adff0085b02040e4646431ac2ccac22e42679e91466084", size = 407766, upload-time = "2026-10-21T16:44:53.626Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/b5/36b52010264f40f35fcd469f62586c0d88753c16682f2e156c42347f884b/pypdf-7.2.0-py3-none-any.whl", hash = "sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1", size = 428449, upload-time = "2026-11-26T15:38:52.262Z" },
 ]
 
 [[package]]
@@ -943,7 +943,7 @@ wheels = [
 
 [[package]]
 name = "wsgidav"
-version = "4.4.0"
+version = "4.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "defusedxml" },
@@ -951,4 +951,7 @@ dependencies = [
     { name = "json5" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f5/df/ab6d20ba0000f2814e20795e251fe2899e6d438e0a1cc8a778cfad399360/wsgidav-4.4.0.tar.gz", hash = "sha256:8e6104376d1d311f1af1d275643d4a570766ba474899ddda48d589a15b096071", size = 171534, upload-time = "2026-10-24T16:06:00.291Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/44/d978ff32e95f0d547befeef874cf3d3b5249d59fa2736b0e25dff4321002/wsgidav-4.4.1.tar.gz", hash = "sha256:2b5724f852bf0f91ead911b9bfbd04f7d4b68e25ca2ca2d31fa25d99fa57dc70", size = 171849, upload-time = "2026-11-16T09:54:34.687Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/12/73a0421cc942a160eeb6e25e881c8f395b4b2abe5e2cebf21318527dd360/wsgidav-4.4.1-py3-none-any.whl", hash = "sha256:ae423bbef07dc6b1c183e99155425a865d727d7af5da5136b1b8514d5e06e4d1", size = 172419, upload-time = "2026-11-16T09:54:32.079Z" },
+]
