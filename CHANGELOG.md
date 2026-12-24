@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11 (2026-12-24)
+
+- Security: four libraries inside the app are updated, which fixes 5 known problems. opentelemetry-api 1.45.2 stops a crafted message from a connected AI app from slowing the app down. DOMPurify 3.5.2 and es-toolkit 1.54.0 (used to draw diagrams) and cookie 0.18.4 (used by the app window) fix problems in parts the app does not use.
+
 ## 0.1.10 (2026-12-23)
 
 - Security: pypdf, the library that reads the PDFs in your memory for your AI, is updated to 7.2.0. It fixes 8 known problems where a crafted PDF could freeze the app or use very much memory.
