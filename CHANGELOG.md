@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Security: two libraries in the app window are updated, serde_json to 1.0.157 and url to 2.5.9. They had 4 known problems.
+
 ## 0.1.12 (2026-12-24)
 
 - A table pasted from a web page keeps its columns when a cell has `\|` in it. Before, that cell was split in two.
