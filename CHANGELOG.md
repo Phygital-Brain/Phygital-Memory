@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.12 (2026-12-24)
 
 - A table pasted from a web page keeps its columns when a cell has `\|` in it. Before, that cell was split in two.
 
