@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A table pasted from a web page keeps its columns when a cell has `\|` in it. Before, that cell was split in two.
+
 ## 0.1.11 (2026-12-24)
 
 - Security: four libraries inside the app are updated, which fixes 5 known problems. opentelemetry-api 1.45.2 stops a crafted message from a connected AI app from slowing the app down. DOMPurify 3.5.2 and es-toolkit 1.54.0 (used to draw diagrams) and cookie 0.18.4 (used by the app window) fix problems in parts the app does not use.

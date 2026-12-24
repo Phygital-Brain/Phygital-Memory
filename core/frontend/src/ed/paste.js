@@ -21,10 +21,13 @@ function wrap(mark, text) {
   return m[2] ? m[1] + mark + m[2] + mark + m[3] : text;
 }
 
+// a | inside a cell is written \|, and any \ right before it is doubled, so the cell stays one cell
+const cellText = (t) => t.replace(/\\+\|?|\|/g, (m) => (m.endsWith("|") ? m.slice(0, -1).repeat(2) + "\\|" : m));
+
 function tableToMd(table, ctx) {
   const rows = [...table.querySelectorAll("tr")].filter((tr) => tr.closest("table") === table).map((tr) =>
     [...tr.children].filter((c) => /^(TD|TH)$/.test(c.tagName)).map((c) =>
-      inline(c, ctx).replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|").trim()));
+      cellText(inline(c, ctx).replace(/\s*\n\s*/g, " ")).trim()));
   const cols = Math.max(0, ...rows.map((r) => r.length));
   if (!rows.length || !cols) return "";
   const pad = (r) => { while (r.length < cols) r.push(""); return "| " + r.join(" | ") + " |"; };
